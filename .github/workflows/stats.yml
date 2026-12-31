@@ -1,0 +1,42 @@
+name: stats card
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/stats.mjs, .github/workflows/stats.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # STATS_TOKEN is a personal access token of the profile owner (scopes:
+      # read:user, repo). The default GITHUB_TOKEN cannot see private
+      # contributions.
+      - run: node scripts/stats.mjs
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+      # The cards live on their own single-commit branch so main's history
+      # stays free of generated files.
+      - name: Publish to the stats branch
+        run: |
+          cd assets
+          git init -q -b stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "chore: update stats cards"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stats

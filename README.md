@@ -5,7 +5,10 @@ Engineer, gamer, reader and a professional music listener. <br />
 
 ### Have I been active lately?
 
-<img alt="Stats said: Nope, not loading..." src="https://github-stats-widget-git-main-ayamdobhal.vercel.app/api?username=ayamdobhal&show_icons=true&theme=transparent" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ayamdobhal/ayamdobhal/stats/stats-dark.svg" />
+  <img alt="Stats said: Nope, not loading..." src="https://raw.githubusercontent.com/ayamdobhal/ayamdobhal/stats/stats-light.svg" />
+</picture>
 
 ### Music?
 
